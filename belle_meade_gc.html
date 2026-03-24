@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belle Meade Country Club — Nashville, Tennessee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cinzel:wght@400;500&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --deep-green: #1a2e1e;
+    --mid-green: #2d4a32;
+    --gold: #b89a5a;
+    --gold-light: #d4b97a;
+    --warm-white: #faf8f3;
+    --charcoal: #2a2a2a;
+    --text-muted: #6b6b5a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 60px;
+    transition: all 0.5s ease;
+  }
+  nav.scrolled {
+    background: rgba(26, 46, 30, 0.97);
+    backdrop-filter: blur(10px);
+    padding: 14px 60px;
+    box-shadow: 0 2px 30px rgba(0,0,0,0.3);
+  }
+  .nav-logo {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+  .nav-logo span {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 6px;
+    color: rgba(184,154,90,0.6);
+    margin-top: 2px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 38px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 10px 22px;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover {
+    background: var(--gold);
+    color: var(--deep-green);
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--deep-green);
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 60%, rgba(45,74,50,0.6) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(184,154,90,0.08) 0%, transparent 50%),
+      linear-gradient(160deg, #0d1f10 0%, #1a2e1e 40%, #243d28 100%);
+  }
+  /* Decorative golf course texture lines */
+  .hero-lines {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0.06;
+  }
+  .hero-lines::before {
+    content: '';
+    position: absolute;
+    bottom: -100px;
+    left: -200px;
+    width: 900px;
+    height: 900px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+  }
+  .hero-lines::after {
+    content: '';
+    position: absolute;
+    bottom: -200px;
+    left: -300px;
+    width: 1100px;
+    height: 1100px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+  }
+  .hero-grain {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative;
+    text-align: center;
+    z-index: 2;
+    animation: heroFadeIn 1.4s ease forwards;
+  }
+  @keyframes heroFadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 10px;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: heroFadeIn 1s ease 0.2s forwards;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(52px, 8vw, 96px);
+    color: var(--cream);
+    line-height: 1.05;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+    opacity: 0;
+    animation: heroFadeIn 1s ease 0.4s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 28px auto;
+    opacity: 0;
+    animation: heroFadeIn 1s ease 0.6s forwards;
+  }
+  .hero-subtitle {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    margin-bottom: 50px;
+    opacity: 0;
+    animation: heroFadeIn 1s ease 0.8s forwards;
+  }
+  .hero-buttons {
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+    opacity: 0;
+    animation: heroFadeIn 1s ease 1s forwards;
+  }
+  .btn-primary {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: var(--deep-green);
+    padding: 16px 38px;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(184,154,90,0.3);
+  }
+  .btn-secondary {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    border: 1px solid rgba(245,240,232,0.3);
+    color: var(--cream);
+    padding: 16px 38px;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-2px);
+  }
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    animation: heroFadeIn 1s ease 1.4s forwards;
+  }
+  .hero-scroll span {
+    font-family: 'Jost', sans-serif;
+    font-size: 8px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(184,154,90,0.5);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(180deg, var(--gold), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--deep-green);
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid rgba(184,154,90,0.2);
+  }
+  .stat-item {
+    padding: 38px 30px;
+    text-align: center;
+    border-right: 1px solid rgba(184,154,90,0.1);
+    transition: background 0.3s;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item:hover { background: rgba(184,154,90,0.05); }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+  }
+
+  /* SECTION SHARED */
+  section { padding: 110px 60px; }
+  .section-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 9px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(36px, 4vw, 58px);
+    line-height: 1.1;
+    color: var(--deep-green);
+    margin-bottom: 22px;
+  }
+  .section-title em { font-style: italic; color: var(--mid-green); }
+  .section-body {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text-muted);
+    max-width: 480px;
+  }
+
+  /* ABOUT */
+  .about {
+    background: var(--warm-white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+    padding: 110px 80px;
+  }
+  .about-visual {
+    position: relative;
+    height: 560px;
+  }
+  .about-img-main {
+    position: absolute;
+    top: 0; left: 0;
+    width: 75%;
+    height: 82%;
+    background: linear-gradient(135deg, #1a2e1e 0%, #2d4a32 50%, #3d6040 100%);
+    overflow: hidden;
+  }
+  /* Simulated golf course image using CSS art */
+  .about-img-main::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 55%;
+    background: linear-gradient(180deg, #2d5a32 0%, #3d7040 50%, #4a8050 100%);
+    clip-path: ellipse(120% 60% at 50% 100%);
+  }
+  .about-img-main::after {
+    content: '';
+    position: absolute;
+    top: 15%;
+    left: 10%;
+    width: 60%;
+    height: 40%;
+    background: linear-gradient(135deg, #c8e0c0 0%, #a8c898 100%);
+    border-radius: 50% 50% 30% 70% / 60% 40% 60% 40%;
+    opacity: 0.15;
+  }
+  .about-img-accent {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 55%;
+    height: 55%;
+    background: linear-gradient(135deg, #b89a5a 0%, #d4b97a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+  }
+  .about-img-accent-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--deep-green);
+    text-align: center;
+    line-height: 1.5;
+  }
+  .about-img-accent-text strong {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 10px;
+    opacity: 0.7;
+  }
+  .about-gold-line {
+    position: absolute;
+    top: -20px;
+    right: 20%;
+    width: 1px;
+    height: 80px;
+    background: var(--gold);
+    opacity: 0.4;
+  }
+  .about-text { padding-top: 20px; }
+  .about-text .section-body { max-width: 100%; margin-bottom: 24px; }
+  .about-link {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(184,154,90,0.3);
+    padding-bottom: 4px;
+    transition: all 0.3s;
+  }
+  .about-link:hover {
+    border-color: var(--gold);
+    letter-spacing: 5px;
+  }
+
+  /* AMENITIES */
+  .amenities {
+    background: var(--deep-green);
+    padding: 110px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .amenities::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    border: 1px solid rgba(184,154,90,0.06);
+    border-radius: 50%;
+  }
+  .amenities::after {
+    content: '';
+    position: absolute;
+    top: -300px; right: -300px;
+    width: 800px; height: 800px;
+    border: 1px solid rgba(184,154,90,0.04);
+    border-radius: 50%;
+  }
+  .amenities-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 70px;
+  }
+  .amenities .section-title { color: var(--cream); margin-bottom: 0; }
+  .amenities .section-eyebrow { color: var(--gold); }
+  .amenities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .amenity-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(184,154,90,0.1);
+    padding: 48px 40px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+  .amenity-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+  }
+  .amenity-card:hover {
+    background: rgba(184,154,90,0.06);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .amenity-card:hover::before { transform: scaleX(1); }
+  .amenity-icon {
+    font-size: 28px;
+    margin-bottom: 22px;
+    display: block;
+  }
+  .amenity-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 22px;
+    color: var(--cream);
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+  }
+  .amenity-desc {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.45);
+  }
+  .amenity-number {
+    position: absolute;
+    top: 20px; right: 28px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 60px;
+    font-weight: 300;
+    color: rgba(184,154,90,0.06);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  /* GOLF SECTION */
+  .golf-section {
+    background: var(--cream);
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 600px;
+  }
+  .golf-visual {
+    background: linear-gradient(145deg, #1a3820 0%, #2d5a32 40%, #1e4025 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 60px;
+  }
+  .golf-visual::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse at 20% 80%, rgba(74,128,80,0.4) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(45,74,50,0.3) 0%, transparent 40%);
+  }
+  /* Stylized fairway */
+  .golf-visual::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: -50px; right: -50px;
+    height: 200px;
+    background: linear-gradient(180deg, transparent 0%, rgba(26,46,30,0.8) 100%);
+  }
+  .golf-visual-content {
+    position: relative;
+    z-index: 2;
+  }
+  .hole-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 120px;
+    font-weight: 300;
+    color: rgba(184,154,90,0.15);
+    line-height: 1;
+    position: absolute;
+    top: 30px; right: 40px;
+  }
+  .golf-par {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .golf-hole-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 36px;
+    color: var(--cream);
+    line-height: 1.2;
+  }
+  .golf-yardage {
+    display: flex;
+    gap: 24px;
+    margin-top: 18px;
+  }
+  .yardage-item { text-align: center; }
+  .yardage-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--gold-light);
+  }
+  .yardage-tee {
+    font-family: 'Jost', sans-serif;
+    font-size: 8px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+    margin-top: 2px;
+  }
+  .golf-content {
+    background: var(--cream);
+    padding: 80px 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .golf-content .section-body { max-width: 100%; margin-bottom: 30px; }
+  .course-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 36px;
+  }
+  .course-feat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .feat-dot {
+    width: 4px; height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .feat-text {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+  }
+
+  /* MEMBERSHIP */
+  .membership {
+    background: var(--warm-white);
+    padding: 110px 80px;
+    text-align: center;
+  }
+  .membership .section-title { text-align: center; }
+  .membership .section-eyebrow { text-align: center; }
+  .membership-subtitle {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 520px;
+    margin: 0 auto 70px;
+  }
+  .membership-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    max-width: 1000px;
+    margin: 0 auto 50px;
+  }
+  .mem-card {
+    border: 1px solid rgba(26,46,30,0.1);
+    padding: 50px 38px;
+    transition: all 0.4s;
+    position: relative;
+    background: white;
+  }
+  .mem-card.featured {
+    background: var(--deep-green);
+    border-color: var(--deep-green);
+    transform: scale(1.03);
+    z-index: 2;
+  }
+  .mem-card:hover:not(.featured) {
+    border-color: var(--gold);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+  }
+  .mem-badge {
+    font-family: 'Cinzel', serif;
+    font-size: 8px;
+    letter-spacing: 3px;
+    background: var(--gold);
+    color: var(--deep-green);
+    padding: 5px 14px;
+    display: inline-block;
+    margin-bottom: 24px;
+  }
+  .mem-type {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--deep-green);
+    margin-bottom: 10px;
+  }
+  .mem-card.featured .mem-type { color: var(--cream); }
+  .mem-divider {
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+    margin: 18px auto;
+  }
+  .mem-perks {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 34px;
+  }
+  .mem-perks li {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 12px;
+    color: var(--text-muted);
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .mem-card.featured .mem-perks li { color: rgba(245,240,232,0.6); border-color: rgba(255,255,255,0.06); }
+  .mem-perks li::before {
+    content: '—';
+    color: var(--gold);
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+  .mem-cta {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    display: inline-block;
+    text-decoration: none;
+    transition: all 0.3s;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+  }
+  .mem-card.featured .mem-cta {
+    background: var(--gold);
+    color: var(--deep-green);
+  }
+  .mem-cta:hover {
+    background: var(--gold);
+    color: var(--deep-green);
+    transform: translateY(-2px);
+  }
+
+  /* EVENTS */
+  .events {
+    background: var(--deep-green);
+    padding: 110px 80px;
+  }
+  .events-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 60px;
+  }
+  .events .section-title { color: var(--cream); margin-bottom: 0; }
+  .events-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .event-card {
+    border: 1px solid rgba(184,154,90,0.12);
+    padding: 36px;
+    transition: all 0.4s;
+    background: rgba(255,255,255,0.02);
+    cursor: pointer;
+  }
+  .event-card:hover {
+    background: rgba(184,154,90,0.07);
+    border-color: rgba(184,154,90,0.3);
+    transform: translateY(-4px);
+  }
+  .event-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+  .event-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--cream);
+    margin-bottom: 10px;
+    font-weight: 400;
+  }
+  .event-desc {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 12px;
+    color: rgba(245,240,232,0.4);
+    line-height: 1.7;
+  }
+  .event-arrow {
+    display: block;
+    margin-top: 24px;
+    font-family: 'Jost', sans-serif;
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .event-card:hover .event-arrow { opacity: 1; }
+
+  /* DINING */
+  .dining {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 500px;
+  }
+  .dining-content {
+    padding: 90px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .dining-content .section-body { max-width: 100%; margin-bottom: 30px; }
+  .dining-visual {
+    background: linear-gradient(135deg, #8b6914 0%, #b89a5a 40%, #d4b97a 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dining-visual::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 320px;
+    color: rgba(26,46,30,0.08);
+    line-height: 1;
+    position: absolute;
+    top: -40px;
+    left: 20px;
+  }
+  .dining-quote {
+    position: relative;
+    z-index: 2;
+    padding: 60px;
+    text-align: center;
+  }
+  .dining-quote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 24px;
+    color: var(--deep-green);
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+  .dining-quote cite {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: rgba(26,46,30,0.6);
+    font-style: normal;
+  }
+
+  /* CONTACT / FOOTER */
+  footer {
+    background: #0f1a10;
+    padding: 80px 80px 40px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid rgba(184,154,90,0.1);
+    margin-bottom: 40px;
+  }
+  .footer-brand .nav-logo { margin-bottom: 20px; display: block; }
+  .footer-desc {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 12px;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.35);
+    margin-bottom: 28px;
+    max-width: 260px;
+  }
+  .footer-social {
+    display: flex;
+    gap: 14px;
+  }
+  .social-dot {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(184,154,90,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    color: rgba(184,154,90,0.4);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .social-dot:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(184,154,90,0.05);
+  }
+  .footer-col-title {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li {
+    margin-bottom: 12px;
+  }
+  .footer-links a {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 12px;
+    color: rgba(245,240,232,0.35);
+    text-decoration: none;
+    transition: color 0.3s;
+    letter-spacing: 1px;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-address {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 12px;
+    color: rgba(245,240,232,0.35);
+    line-height: 2;
+    letter-spacing: 1px;
+  }
+  .footer-address a {
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 13px;
+  }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-copy {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: rgba(245,240,232,0.2);
+  }
+  .footer-badge {
+    font-family: 'Cinzel', serif;
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: rgba(184,154,90,0.3);
+  }
+
+  /* =====================
+     RESPONSIVE / MOBILE
+     ===================== */
+
+  /* Hamburger */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    z-index: 200;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+    transition: all 0.3s;
+  }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--deep-green);
+    z-index: 150;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--cream);
+    text-decoration: none;
+    letter-spacing: 2px;
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-menu .mobile-cta {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 14px 32px;
+    margin-top: 16px;
+  }
+
+  @media (max-width: 1024px) {
+    nav { padding: 20px 30px; }
+    nav.scrolled { padding: 14px 30px; }
+    .nav-links, .nav-cta { display: none; }
+    .nav-hamburger { display: flex; }
+
+    .about {
+      grid-template-columns: 1fr;
+      gap: 50px;
+      padding: 80px 30px;
+    }
+    .about-visual { height: 380px; }
+
+    .amenities { padding: 80px 30px; }
+    .amenities-grid { grid-template-columns: 1fr 1fr; }
+    .amenities-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+
+    .golf-section { grid-template-columns: 1fr; }
+    .golf-visual { min-height: 380px; padding: 50px 40px; }
+    .golf-content { padding: 60px 40px; }
+
+    .membership { padding: 80px 30px; }
+    .membership-cards {
+      grid-template-columns: 1fr;
+      max-width: 420px;
+    }
+    .mem-card.featured { transform: scale(1); }
+
+    .events { padding: 80px 30px; }
+    .events-list { grid-template-columns: 1fr; gap: 16px; }
+    .events-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+
+    .dining { grid-template-columns: 1fr; }
+    .dining-content { padding: 70px 40px; }
+    .dining-visual { min-height: 300px; }
+
+    .contact-strip {
+      flex-direction: column;
+      gap: 28px;
+      text-align: center;
+      padding: 50px 30px;
+    }
+
+    footer { padding: 60px 30px 30px; }
+    .footer-top {
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    .footer-brand { grid-column: 1 / -1; }
+
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .stat-item:nth-child(2) { border-right: none; }
+
+    section { padding: 80px 30px; }
+  }
+
+  @media (max-width: 640px) {
+    .hero-title { font-size: 44px; }
+    .hero-buttons { flex-direction: column; align-items: center; }
+    .btn-primary, .btn-secondary { width: 220px; text-align: center; }
+
+    .amenities-grid { grid-template-columns: 1fr; }
+
+    .about-visual { height: 300px; }
+    .about-img-main { width: 80%; height: 75%; }
+
+    .golf-yardage { gap: 16px; }
+    .hole-number { font-size: 80px; }
+
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+
+    .course-features { grid-template-columns: 1fr; }
+
+    .contact-strip-text { font-size: 24px; }
+
+    .membership-cards { padding: 0 10px; }
+  }
+
+  /* SCROLL ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* CONTACT STRIP */
+  .contact-strip {
+    background: var(--gold);
+    padding: 60px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .contact-strip-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--deep-green);
+  }
+  .contact-strip-text em { font-style: italic; }
+  .btn-dark {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    background: var(--deep-green);
+    color: var(--cream);
+    padding: 16px 38px;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-dark:hover {
+    background: #0f1a10;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-logo">
+    Belle Meade
+    <span>Country Club · Est. 1901</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Golf</a></li>
+    <li><a href="#">Membership</a></li>
+    <li><a href="#">Dining</a></li>
+    <li><a href="#">Tennis</a></li>
+    <li><a href="#">Events</a></li>
+    <li><a href="#">Wellness</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Member Login</a>
+  <div class="nav-hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="toggleMenu()">Golf</a>
+  <a href="#" onclick="toggleMenu()">Membership</a>
+  <a href="#" onclick="toggleMenu()">Dining</a>
+  <a href="#" onclick="toggleMenu()">Tennis</a>
+  <a href="#" onclick="toggleMenu()">Events</a>
+  <a href="#" onclick="toggleMenu()">Wellness</a>
+  <a href="#" class="mobile-cta" onclick="toggleMenu()">Member Login</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Est. 1901 · Nashville, Tennessee</p>
+    <h1 class="hero-title">Belle <em>Meade</em><br>Country Club</h1>
+    <div class="hero-divider"></div>
+    <p class="hero-subtitle">Where tradition meets excellence</p>
+    <div class="hero-buttons">
+      <a href="#" class="btn-primary">Explore Membership</a>
+      <a href="#" class="btn-secondary">Book a Tee Time</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Discover</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item fade-up">
+    <div class="stat-number">18</div>
+    <div class="stat-label">Championship Holes</div>
+  </div>
+  <div class="stat-item fade-up" style="transition-delay:0.1s">
+    <div class="stat-number">120+</div>
+    <div class="stat-label">Years of Tradition</div>
+  </div>
+  <div class="stat-item fade-up" style="transition-delay:0.2s">
+    <div class="stat-number">6</div>
+    <div class="stat-label">World-Class Amenities</div>
+  </div>
+  <div class="stat-item fade-up" style="transition-delay:0.3s">
+    <div class="stat-number">815</div>
+    <div class="stat-label">Belle Meade Blvd</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="about-visual fade-up">
+    <div class="about-img-main"></div>
+    <div class="about-img-accent">
+      <div class="about-img-accent-text">
+        "A sanctuary of sport and fellowship in the heart of Nashville"
+        <strong>— Belle Meade CC</strong>
+      </div>
+    </div>
+    <div class="about-gold-line"></div>
+  </div>
+  <div class="about-text fade-up" style="transition-delay:0.2s">
+    <p class="section-eyebrow">Our Story</p>
+    <h2 class="section-title">A Legacy of <em>Excellence</em></h2>
+    <p class="section-body">For over a century, Belle Meade Country Club has stood as Nashville's most distinguished private retreat — a place where families forge lifelong friendships, champions are made, and every detail reflects an uncompromising standard of grace.</p>
+    <p class="section-body" style="margin-top:16px;">Nestled along Belle Meade Boulevard, our grounds offer an unparalleled escape from the ordinary, blending the warmth of Southern hospitality with world-class facilities.</p>
+    <br>
+    <a href="#" class="about-link">Our History &amp; Heritage →</a>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section class="amenities">
+  <div class="amenities-header">
+    <div>
+      <p class="section-eyebrow">Life at Belle Meade</p>
+      <h2 class="section-title" style="color:var(--cream)">Everything <em>You</em><br>Could Desire</h2>
+    </div>
+  </div>
+  <div class="amenities-grid">
+    <div class="amenity-card fade-up">
+      <span class="amenity-number">01</span>
+      <span class="amenity-icon">⛳</span>
+      <h3 class="amenity-title">Championship Golf</h3>
+      <p class="amenity-desc">A meticulously maintained 18-hole course challenging players of all levels, with a full-service pro shop and PGA instruction available year-round.</p>
+    </div>
+    <div class="amenity-card fade-up" style="transition-delay:0.1s">
+      <span class="amenity-number">02</span>
+      <span class="amenity-icon">🎾</span>
+      <h3 class="amenity-title">Tennis & Pickleball</h3>
+      <p class="amenity-desc">Multiple courts for both casual play and competitive leagues, with certified instructors and regular member tournaments throughout the year.</p>
+    </div>
+    <div class="amenity-card fade-up" style="transition-delay:0.2s">
+      <span class="amenity-number">03</span>
+      <span class="amenity-icon">🍽</span>
+      <h3 class="amenity-title">Fine Dining</h3>
+      <p class="amenity-desc">From casual terrace lunches to elegant formal dinners, our culinary team crafts exceptional Southern-inspired cuisine with seasonal ingredients.</p>
+    </div>
+    <div class="amenity-card fade-up" style="transition-delay:0.3s">
+      <span class="amenity-number">04</span>
+      <span class="amenity-icon">🏊</span>
+      <h3 class="amenity-title">Aquatics</h3>
+      <p class="amenity-desc">A stunning pool complex for the whole family, featuring lap lanes, a children's area, and poolside service during the summer season.</p>
+    </div>
+    <div class="amenity-card fade-up" style="transition-delay:0.4s">
+      <span class="amenity-number">05</span>
+      <span class="amenity-icon">💪</span>
+      <h3 class="amenity-title">Wellness & Fitness</h3>
+      <p class="amenity-desc">A state-of-the-art fitness center with personal training, yoga, and group fitness classes tailored to members at every stage of life.</p>
+    </div>
+    <div class="amenity-card fade-up" style="transition-delay:0.5s">
+      <span class="amenity-number">06</span>
+      <span class="amenity-icon">🥂</span>
+      <h3 class="amenity-title">Private Events</h3>
+      <p class="amenity-desc">Incomparable venues for weddings, galas, corporate retreats, and celebrations — every event elevated by our dedicated event team.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GOLF SECTION -->
+<section class="golf-section">
+  <div class="golf-visual">
+    <div class="hole-number">18</div>
+    <div class="golf-visual-content">
+      <p class="golf-par">Par 72 · Championship Course</p>
+      <h3 class="golf-hole-name">Play Where<br>Nashville Plays</h3>
+      <div class="golf-yardage">
+        <div class="yardage-item">
+          <div class="yardage-num">6,840</div>
+          <div class="yardage-tee">Back Tees</div>
+        </div>
+        <div class="yardage-item">
+          <div class="yardage-num">6,210</div>
+          <div class="yardage-tee">Middle Tees</div>
+        </div>
+        <div class="yardage-item">
+          <div class="yardage-num">5,380</div>
+          <div class="yardage-tee">Forward Tees</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="golf-content fade-up">
+    <p class="section-eyebrow">The Course</p>
+    <h2 class="section-title">A Round <em>Worth</em><br>Remembering</h2>
+    <p class="section-body">Our 18-hole championship layout winds through towering hardwoods and manicured fairways, offering a test of both skill and strategy at every turn. Whether you're a low handicapper or a weekend golfer, the course rewards precision and punishes carelessness.</p>
+    <div class="course-features">
+      <div class="course-feat"><div class="feat-dot"></div><span class="feat-text">Full-Service Pro Shop</span></div>
+      <div class="course-feat"><div class="feat-dot"></div><span class="feat-text">PGA Professional Staff</span></div>
+      <div class="course-feat"><div class="feat-dot"></div><span class="feat-text">Golf Carts & Caddies</span></div>
+      <div class="course-feat"><div class="feat-dot"></div><span class="feat-text">Practice Facility</span></div>
+      <div class="course-feat"><div class="feat-dot"></div><span class="feat-text">Club Fitting Services</span></div>
+      <div class="course-feat"><div class="feat-dot"></div><span class="feat-text">Member Tournaments</span></div>
+    </div>
+    <br><br>
+    <a href="#" class="about-link">View Course Details →</a>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section class="membership">
+  <p class="section-eyebrow">Join the Club</p>
+  <h2 class="section-title">Begin Your <em>Belle Meade</em> Journey</h2>
+  <p class="membership-subtitle">Membership at Belle Meade is more than access to world-class amenities — it is an invitation into one of Nashville's most enduring communities.</p>
+  <div class="membership-cards">
+    <div class="mem-card fade-up">
+      <h3 class="mem-type">Social</h3>
+      <div class="mem-divider"></div>
+      <ul class="mem-perks">
+        <li>Dining Privileges</li>
+        <li>Pool Access</li>
+        <li>Private Events</li>
+        <li>Fitness Center</li>
+        <li>Member Social Calendar</li>
+      </ul>
+      <a href="#" class="mem-cta">Inquire</a>
+    </div>
+    <div class="mem-card featured fade-up" style="transition-delay:0.15s">
+      <div class="mem-badge">Most Popular</div>
+      <h3 class="mem-type">Full Golf</h3>
+      <div class="mem-divider"></div>
+      <ul class="mem-perks">
+        <li>Unlimited Golf Access</li>
+        <li>All Social Privileges</li>
+        <li>Tennis & Pickleball</li>
+        <li>Guest Play Privileges</li>
+        <li>Member Tournaments</li>
+        <li>Priority Tee Times</li>
+      </ul>
+      <a href="#" class="mem-cta">Inquire</a>
+    </div>
+    <div class="mem-card fade-up" style="transition-delay:0.3s">
+      <h3 class="mem-type">Corporate</h3>
+      <div class="mem-divider"></div>
+      <ul class="mem-perks">
+        <li>Multiple Designees</li>
+        <li>Full Golf Access</li>
+        <li>Event Space Priority</li>
+        <li>Business Dining</li>
+        <li>Branding Opportunities</li>
+      </ul>
+      <a href="#" class="mem-cta">Inquire</a>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="events">
+  <div class="events-header fade-up">
+    <div>
+      <p class="section-eyebrow">Upcoming</p>
+      <h2 class="section-title">Events &amp; <em>Occasions</em></h2>
+    </div>
+    <a href="#" class="btn-secondary" style="color:var(--gold);border-color:rgba(184,154,90,0.4)">View Full Calendar</a>
+  </div>
+  <div class="events-list">
+    <div class="event-card fade-up">
+      <p class="event-date">April 12, 2026</p>
+      <h3 class="event-title">Spring Member-Guest Tournament</h3>
+      <p class="event-desc">Our annual member-guest classic returns. Shotgun start at 8:00 AM, followed by awards dinner and reception.</p>
+      <span class="event-arrow">Learn More →</span>
+    </div>
+    <div class="event-card fade-up" style="transition-delay:0.1s">
+      <p class="event-date">May 3, 2026</p>
+      <h3 class="event-title">Derby Eve Gala</h3>
+      <p class="event-desc">Toast the greatest two minutes in sports in style. Black tie optional. Live music, bourbon tastings, and Southern fare.</p>
+      <span class="event-arrow">Learn More →</span>
+    </div>
+    <div class="event-card fade-up" style="transition-delay:0.2s">
+      <p class="event-date">June 21, 2026</p>
+      <h3 class="event-title">Summer Solstice Junior Open</h3>
+      <p class="event-desc">Our annual youth tournament celebrating the next generation of Belle Meade golfers. All skill levels welcome.</p>
+      <span class="event-arrow">Learn More →</span>
+    </div>
+  </div>
+</section>
+
+<!-- DINING -->
+<section class="dining">
+  <div class="dining-content fade-up">
+    <p class="section-eyebrow">The Dining Room</p>
+    <h2 class="section-title">Southern <em>Craft,</em><br>Refined</h2>
+    <p class="section-body">From the 19th hole after a round to black-tie affairs in our Grand Ballroom, Belle Meade's culinary experience is one of Nashville's finest. Our executive chef sources locally and cooks with intention — every plate a reflection of our region's rich culinary heritage.</p>
+    <p class="section-body" style="margin-top:16px;">Open for breakfast, lunch, and dinner. Private dining rooms available for intimate gatherings of 10 to 200 guests.</p>
+    <br>
+    <a href="#" class="about-link">View Menus & Reservations →</a>
+  </div>
+  <div class="dining-visual">
+    <div class="dining-quote">
+      <p>"The table is where memory lives — and at Belle Meade, every meal becomes a story worth telling."</p>
+      <cite>— Chef's Philosophy</cite>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT STRIP -->
+<div class="contact-strip fade-up">
+  <div class="contact-strip-text">Ready to <em>become a member?</em></div>
+  <a href="#" class="btn-dark">Contact Our Membership Team</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="nav-logo" style="display:block;margin-bottom:20px;">Belle Meade<span>Country Club · Est. 1901</span></span>
+      <p class="footer-desc">Nashville's most distinguished private club, offering championship golf, world-class amenities, and a century of tradition along Belle Meade Boulevard.</p>
+      <div class="footer-social">
+        <div class="social-dot">f</div>
+        <div class="social-dot">in</div>
+        <div class="social-dot">ig</div>
+      </div>
+    </div>
+    <div>
+      <p class="footer-col-title">Club</p>
+      <ul class="footer-links">
+        <li><a href="#">About the Club</a></li>
+        <li><a href="#">Membership</a></li>
+        <li><a href="#">Golf</a></li>
+        <li><a href="#">Tennis</a></li>
+        <li><a href="#">Aquatics</a></li>
+        <li><a href="#">Wellness</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Dining</p>
+      <ul class="footer-links">
+        <li><a href="#">The Grill Room</a></li>
+        <li><a href="#">19th Hole Bar</a></li>
+        <li><a href="#">Private Dining</a></li>
+        <li><a href="#">Events & Catering</a></li>
+        <li><a href="#">Menus</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Contact</p>
+      <div class="footer-address">
+        815 Belle Meade Blvd<br>
+        Nashville, TN 37205<br><br>
+        <a href="tel:6153850150">(615) 385-0150</a><br><br>
+        Mon – Sun<br>
+        7:00 AM – 10:00 PM
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Belle Meade Country Club. All Rights Reserved. · Privacy Policy · Member Login</p>
+    <p class="footer-badge">Nashville's Finest · Est. 1901</p>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  function toggleMenu() {
+    const menu = document.getElementById('mobileMenu');
+    const burger = document.getElementById('hamburger');
+    menu.classList.toggle('open');
+    burger.classList.toggle('open');
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+  }
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('mainNav');
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
